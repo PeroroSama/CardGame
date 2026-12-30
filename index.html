@@ -124,8 +124,8 @@ function renderPlayedArea(){const area=document.getElementById('playedArea'),hos
 function buildOffers(){
  const pool=SEALS.map(([name,desc,cost,target,tag])=>({id:'item-'+name,kind:'seal',name,desc,title:'道具 · '+name,cost,target,tag}));
  for(const type of Object.keys(HAND_BASE))pool.push({id:'drink-'+type,kind:'drink',type,title:'饮料 · '+type,desc:'只强化「'+type+'」：基础分 +20、倍率 +1。',cost:3});
- const quality=rollAssistantQuality(),candidates=ASSISTANTS.filter(a=>a[4]===quality),spec=candidates[Math.floor(Math.random()*candidates.length)]||ASSISTANTS[0],affix=rollAssistantAffix();
- pool.push({id:'assistant-'+spec[2]+'-'+Math.random(),kind:'assistant',name:spec[0],desc:spec[1],title:'助手 · '+spec[0],cost:assistantPrice(spec[3],affix),basePrice:spec[3],affix,quality});
+ const available=ASSISTANTS.filter(spec=>!G.assistants.some(owned=>owned.kind===spec[2])),quality=rollAssistantQuality(),candidates=available.filter(spec=>spec[4]===quality),spec=candidates[Math.floor(Math.random()*candidates.length)]||available[Math.floor(Math.random()*available.length)],affix=rollAssistantAffix();
+ if(spec)pool.push({id:'assistant-'+spec[2]+'-'+Math.random(),kind:'assistant',name:spec[0],desc:spec[1],title:'助手 · '+spec[0],cost:assistantPrice(spec[3],affix),basePrice:spec[3],affix,quality});
  const drinks=pool.filter(item=>item.kind==='drink'),helpers=pool.filter(item=>item.kind==='assistant'),required=[drinks[Math.floor(Math.random()*drinks.length)],helpers[0]],rest=shuffle(pool.filter(item=>!required.includes(item)));
  G.shopOffers=shuffle([...required,...rest.slice(0,2)]).map(item=>({...item,bought:false}));
 }
