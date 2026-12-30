@@ -169,3 +169,5 @@ function restoreLocalProgress(){try{const raw=localStorage.getItem('footcard-pro
 document.getElementById('play').onclick=play;document.getElementById('discard').onclick=discard;document.getElementById('applySeal').onclick=applySeal;document.getElementById('viewTypes').onclick=showTypeUpgrades;document.getElementById('viewDeck').onclick=showDeckStats;document.getElementById('clear').onclick=()=>{G.selected.clear();render()};document.getElementById('sortSuit').onclick=()=>sortHand('suit');document.getElementById('sortRank').onclick=()=>sortHand('rank');document.getElementById('themeToggle').onclick=()=>setTheme(document.documentElement.dataset.theme==='light'?'dark':'light');document.getElementById('reset').onclick=()=>showModal('重新开始？','选择新的牌组或关卡会结束当前牌局。','↺',[['重新选择',showStartMenu],['继续游戏',()=>{}]]);setTheme(localStorage.getItem('cardChallengeTheme')||'dark');if(!restoreLocalProgress())showStartMenu();window.gameApi={snapshot:gameSnapshot,restore:restoreGameSnapshot,state:()=>G};
 </script>
 <script src="backend-config.js"></script><script src="online.js"></script><script src="assistant-guide.js"></script></body></html>
+
+<!-- deploy -->
